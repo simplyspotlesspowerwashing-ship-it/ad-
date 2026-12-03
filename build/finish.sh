@@ -4,8 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 OUT=../deliverables; mkdir -p "$OUT"
 EQ="lowshelf=f=120:g=-3,equalizer=f=3000:t=q:w=1.2:g=2"
-VF="noise=c0s=9:c0f=t+u:c1s=3:c1f=t+u:c2s=3:c2f=t+u,format=yuv420p"
-common=(-map 0:v -map 1:a -r 24 -c:v libx264 -profile:v high -preset slow -crf 14 -tune grain
+VF="noise=c0s=6:c0f=t+u:c1s=3:c1f=t+u:c2s=3:c2f=t+u,format=yuv420p"
+common=(-map 0:v -map 1:a -r 24 -c:v libx264 -profile:v high -preset medium -tune grain -b:v 9M -maxrate 11M -bufsize 22M -x264-params nal-hrd=vbr
         -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv
         -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest)
 ln() { # two-pass linear loudnorm: $1=I $2=TP
