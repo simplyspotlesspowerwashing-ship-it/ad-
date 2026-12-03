@@ -8,7 +8,7 @@ const FPS = 24, DUR = 60;
   const mode = process.argv[2];
   const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-  await page.goto('file://' + path.resolve(__dirname, 'scene.html'));
+  await page.goto('file://' + path.resolve(__dirname, process.env.SCENE||'scene.html'));
   const n = await page.evaluate(() => window.ready);
   if (n < 5) { console.error('fonts loaded:', n); process.exit(1); }
   const grab = async t => Buffer.from(await page.evaluate(t => { window.draw(t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t), 'base64');

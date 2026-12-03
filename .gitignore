@@ -3,3 +3,4 @@ build/master_video.mkv
 build/stills/
 build/*.log
 build/audio_check*.png
+build/film_master.mkv
