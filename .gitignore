@@ -1,0 +1,5 @@
+build/node_modules/
+build/master_video.mkv
+build/stills/
+build/*.log
+build/audio_check*.png
